@@ -386,7 +386,7 @@ function draw(){
   g.save();if(S.shake&&!calm)g.translate((Math.random()-.5)*S.shake*30,(Math.random()-.5)*S.shake*30);
   scene();
   const list=[];
-  for(const e of S.ents)if(seen(e.z))list.push([e.z,DRAW[e.t],e]);
+  for(const e of S.ents)if(seen(e.z)&&(S.mode!=='title'||e.t==='stray'))list.push([e.z,DRAW[e.t],e]);
   for(let i=Math.floor((CZ+95)/2.2);i>(CZ+3)/2.2;i--)list.push([i*2.2,bank,i]);
   // 水面のうつり込み
   g.globalCompositeOperation='lighter';
